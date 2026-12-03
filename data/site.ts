@@ -3,10 +3,10 @@ export const site = {
   short: "Sashank",
   tagline: "AI Engineer & Full Stack Developer",
   support:
-    "Building intelligent solutions, modern web experiences, and practical AI-powered applications.",
+    "Building practical AI systems, thoughtful data products, and reliable full-stack experiences.",
   about: [
     "I’m Sashank Reddy Sathi, a B.Tech student focused on Artificial Intelligence & Machine Learning, with a strong interest in AI engineering, data analytics, and full-stack web development. I enjoy turning ideas into practical applications using Python, web technologies, data tools, and AI/ML.",
-    "I’m continuously building projects, participating in hackathons, and developing my skills through internships, certifications, and real-world projects. My goal is to build useful technology that solves practical problems while growing as an AI Engineer and Full Stack Developer.",
+    "I learn by building: from AI-powered feedback platforms and career tools to data dashboards and real-world hackathon solutions. I bring curiosity, attention to detail, and a strong sense of ownership to every project."
   ],
   email: "sathisashankreddy@gmail.com",
   phone: "+918341836788",

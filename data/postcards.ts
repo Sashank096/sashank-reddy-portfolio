@@ -9,7 +9,7 @@ export type PostcardAlbum = {
 };
 
 export const postcardAlbums: PostcardAlbum[] = [
-  { id: "album-1", month: "November 2026", title: "Postcard album 01", photos: 0, theme: "linear-gradient(145deg, #201548, #5946a0 55%, #c77d9b)" },
-  { id: "album-2", month: "October 2026", title: "Postcard album 02", photos: 0, theme: "linear-gradient(145deg, #102d39, #267d82 55%, #c2a56d)" },
-  { id: "album-3", month: "September 2026", title: "Postcard album 03", photos: 0, theme: "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)" },
+  { id: "album-1", month: "August – October 2026", title: "Infosys Springboard Internship", photos: 1, images: [{ src: "/images/postcards/infosys-internship.jpg", alt: "Infosys Springboard Virtual Internship 7.0" }], theme: "linear-gradient(145deg, #09272f, #147b8a 55%, #55c8dc)" },
+  { id: "album-2", month: "September 2026", title: "Veda MedhaMahadan Hackathon", photos: 1, images: [{ src: "/images/postcards/veda-medhamahadan.jpg", alt: "Veda MedhaMahadan Hackathon — Campus Feedback Analyzer team" }], theme: "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)" },
+  { id: "album-3", month: "October 2026", title: "Postcard album 03", photos: 0, theme: "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)" },
 ];

@@ -58,18 +58,14 @@ function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: stri
 }
 
 export default function Home() {
-  const heroPhoto = existsSync(join(process.cwd(), "public", "images", "hero-cutout.png"))
-    ? "/images/hero-cutout.png"
-    : site.photo;
   const idPhoto = existsSync(join(process.cwd(), "public", "images", "id-card.jpg"))
     ? "/images/id-card.jpg"
     : site.photo;
-  const cutoutAvailable = heroPhoto !== site.photo;
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <Hero photo={heroPhoto} cutoutAvailable={cutoutAvailable} />
+      <Hero />
 
       <div className="container portfolio-content">
         <section className="portfolio-section" id="projects" aria-labelledby="projects-title">
@@ -81,7 +77,7 @@ export default function Home() {
 
         <section className="portfolio-section" id="about" aria-labelledby="about-me-title">
           <Reveal>
-            <SectionHeading eyebrow="A LITTLE ABOUT ME" title="ABOUT ME" note="The person, perspective, and path behind the projects." />
+            <SectionHeading eyebrow="THE PERSON BEHIND THE WORK" title="ABOUT ME" note="A focused builder, lifelong learner, and technology enthusiast." />
             <div className="about-layout">
               <About />
               <IdCard photo={idPhoto} />
@@ -92,7 +88,7 @@ export default function Home() {
 
         <section className="portfolio-section" id="skills" aria-labelledby="technical-skills-title">
           <Reveal>
-            <SectionHeading eyebrow="TOOLS I REACH FOR" title="TECHNICAL SKILLS" note="A practical toolkit, growing with every build." />
+            <SectionHeading eyebrow="MY ENGINEERING TOOLKIT" title="TECHNICAL SKILLS" note="Tools and technologies I use to design, build, and ship solutions." />
             <Skills />
           </Reveal>
         </section>

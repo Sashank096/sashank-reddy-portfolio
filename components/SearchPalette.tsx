@@ -22,7 +22,7 @@ type Item = {
 function buildItems(): Item[] {
   const items: Item[] = [
     { id: "p-home", emoji: "⌂", title: "Home", hint: "Welcome to my digital archive", group: "Page", href: "/#home", keywords: "me intro" },
-    { id: "p-projects", emoji: "↗", title: "Projects", hint: "AI, data, and full-stack work", group: "Page", href: "/#projects", keywords: "work portfolio" },
+    { id: "p-projects", emoji: "▦", title: "Projects", hint: "AI, data, and full-stack work", group: "Page", href: "/#projects", keywords: "work portfolio" },
     { id: "p-skills", emoji: "◈", title: "Skills", hint: "Languages, AI/ML, data and tools", group: "Page", href: "/#skills", keywords: "technologies stack" },
     { id: "p-about", emoji: "◉", title: "About", hint: "Background, experience and education", group: "Page", href: "/#about", keywords: "experience education internship certifications" },
     { id: "p-postcards", emoji: "▣", title: "Postcards", hint: "Photo albums and moments", group: "Page", href: "/#postcards", keywords: "photos gallery albums" },
@@ -36,7 +36,7 @@ function buildItems(): Item[] {
   projects.forEach((p) =>
     items.push({
       id: `pr-${p.id}`,
-      emoji: "↗",
+      emoji: "▦",
       title: p.title,
       hint: p.description,
       group: "Project",
@@ -211,7 +211,7 @@ export default function SearchPalette() {
         )}
 
         <div className="palette-foot">
-          <span><kbd>↑</kbd><kbd>↓</kbd> to move</span>
+          <span><kbd>Tab</kbd> to move</span>
           <span><kbd>Enter</kbd> to open</span>
           <span><kbd>Esc</kbd> to close</span>
         </div>

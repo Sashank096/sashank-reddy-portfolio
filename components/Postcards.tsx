@@ -5,7 +5,6 @@ import { useState, type CSSProperties } from "react";
 import { postcardAlbums } from "@/data/postcards";
 import Modal from "./ui/Modal";
 import { LineIcon } from "./ui/Icons";
-import SwarmBuild from "./SwarmBuild";
 
 export default function Postcards() {
   const [activePhoto, setActivePhoto] = useState<{ src: string; alt: string } | null>(null);
@@ -21,7 +20,6 @@ export default function Postcards() {
               className="postcard-album glass-panel"
               style={{ "--album-accent": album.theme } as CSSProperties}
             >
-              <SwarmBuild label="" small />
               <div className="postcard-stack" aria-hidden="true">
                 <span /><span />
                 <div className="postcard-front">

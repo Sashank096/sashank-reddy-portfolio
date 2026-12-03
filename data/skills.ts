@@ -1,21 +1,21 @@
 export type SkillGroup = { title: string; items: string[] };
 
 export const skillGroups: SkillGroup[] = [
-  { title: "Languages", items: ["Python", "C", "JavaScript", "HTML", "CSS"] },
+  { title: "Languages", items: ["Python", "TypeScript", "JavaScript", "C", "C++", "SQL", "HTML", "CSS"] },
   {
     title: "AI/ML",
-    items: ["Artificial Intelligence", "Machine Learning", "Computer Vision", "OpenCV", "Scikit-learn"],
+    items: ["Artificial Intelligence", "Machine Learning", "Computer Vision", "OpenCV", "NLP", "Transformers", "Scikit-learn"],
   },
   {
     title: "Data Analytics",
-    items: ["Power BI", "Microsoft Excel", "Pandas", "NumPy", "Plotly"],
+    items: ["Power BI", "Microsoft Excel", "Pandas", "NumPy", "Plotly", "DAX"],
   },
   {
     title: "Web Development",
-    items: ["HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+    items: ["React", "Next.js", "FastAPI", "Flask", "Streamlit", "Supabase", "REST APIs", "Vercel"],
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub", "Streamlit", "Jupyter Notebook", "Joblib", "OpenPyXL"],
+    items: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Docker", "Postman", "Power Automate"],
   },
 ];

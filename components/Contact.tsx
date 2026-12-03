@@ -4,7 +4,6 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { site } from "@/data/site";
 import Card from "./ui/Card";
 import { LineIcon, type LineIconName } from "./ui/Icons";
-import SwarmBuild from "./SwarmBuild";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "ok" } | { kind: "error"; msg: string };
 const meetingHref = `mailto:${site.email}?subject=Schedule%20a%20meeting`;
@@ -69,7 +68,6 @@ export default function Contact() {
           <h3 className="display">Send a message</h3>
           <p className="prose">Have a question or an opportunity in mind? Send a note and it will land in my inbox.</p>
           <Card className="contact-form-card">
-            <SwarmBuild label="" small />
             <form onSubmit={onSubmit} noValidate className="form">
             <div className="hp" aria-hidden="true">
               <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -111,13 +109,11 @@ export default function Contact() {
               key={contact.label}
               {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              <SwarmBuild label="" small />
               <span className="contact-card-icon"><LineIcon name={contact.icon} /></span>
               <span className="contact-card-copy">
                 <small>{contact.label}</small>
                 <strong>{contact.value}</strong>
               </span>
-              <span className="contact-card-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
         </div>

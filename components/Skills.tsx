@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { skillGroups } from "@/data/skills";
 import { LineIcon, SearchIcon, type LineIconName } from "./ui/Icons";
-import SwarmBuild from "./SwarmBuild";
 
 const groupIcons: Record<string, LineIconName> = {
   Languages: "terminal",
@@ -45,7 +44,6 @@ export default function Skills({ searchable = false }: { searchable?: boolean })
             const expanded = openGroup === group.title;
             return (
               <section className={`skill-accordion${expanded ? " open" : ""}`} key={group.title}>
-                <SwarmBuild label="" small />
                 <h3>
                   <button
                     className="skill-trigger"
@@ -81,7 +79,7 @@ export default function Skills({ searchable = false }: { searchable?: boolean })
       ) : (
         <div className="card empty"><p>No skills match &ldquo;{query}&rdquo;.</p></div>
       )}
-      <p className="always-learning"><span>ALWAYS LEARNING</span> I keep learning by building, experimenting, and exploring ideas across software and AI.</p>
+      <p className="always-learning"><span>CONTINUOUSLY GROWING</span> I sharpen this toolkit through real projects, hackathons, internships, and focused experimentation.</p>
     </div>
   );
 }

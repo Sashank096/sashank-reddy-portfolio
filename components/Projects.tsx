@@ -5,10 +5,9 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects, type Category } from "@/data/projects";
 import Button from "./ui/Button";
-import { GitHubIcon, LineIcon, SearchIcon } from "./ui/Icons";
+import { GitHubIcon, SearchIcon } from "./ui/Icons";
 import Modal from "./ui/Modal";
 import type { Project } from "@/data/projects";
-import SwarmBuild from "./SwarmBuild";
 
 const CATEGORIES: ("All" | Category)[] = ["All", "Web", "ML/AI", "Tools", "Other"];
 
@@ -74,7 +73,6 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
                 event.currentTarget.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
               }}
             >
-              <SwarmBuild label="" small />
               <button className="project-cover" type="button" onClick={() => setPreview(project)} aria-label={`Preview ${project.title}`}>
                 <Image
                   src={project.image}
@@ -84,7 +82,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
                   sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 1040px) calc((100vw - 3rem) / 2), 346px"
                 />
                 <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
-                <span className="project-preview-hint">OPEN PREVIEW ↗</span>
+                <span className="project-preview-hint">OPEN PREVIEW</span>
               </button>
               <div className="project-content">
                 <p className="badge">{project.category}</p>
@@ -95,7 +93,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
                 </ul>
                 <div className={`row-actions project-actions${project.liveUrl ? "" : " code-only"}`}>
                   <Button href={project.codeUrl} external><GitHubIcon size={16} /> Code</Button>
-                  {project.liveUrl && <Button href={project.liveUrl} external variant="ghost"><LineIcon name="arrow" size={16} /> Live</Button>}
+                  {project.liveUrl && <Button href={project.liveUrl} external variant="ghost">Live</Button>}
                 </div>
               </div>
             </motion.article>
@@ -119,7 +117,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
             <p>{preview.description}</p>
             <div className="row-actions">
               <Button href={preview.codeUrl} external><GitHubIcon size={16} /> Code</Button>
-              {preview.liveUrl && <Button href={preview.liveUrl} external variant="ghost"><LineIcon name="arrow" size={16} /> Live</Button>}
+              {preview.liveUrl && <Button href={preview.liveUrl} external variant="ghost">Live</Button>}
             </div>
           </div>
         )}
