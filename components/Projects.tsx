@@ -98,6 +98,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
                   fill
                   priority={project.id === projects[0]?.id}
                   sizes="(max-width: 680px) calc(100vw - 2rem), (max-width: 1040px) calc((100vw - 3rem) / 2), 346px"
+                  unoptimized
                 />
                 <span className="project-index">{String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
                 <span className="project-preview-hint">OPEN PREVIEW</span>
@@ -134,7 +135,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
         {preview && (
           <div className="project-preview-modal">
             <div className="preview-image">
-              <Image src={preview.image} alt={preview.imageAlt ?? `${preview.title} screenshot`} fill sizes="(max-width: 760px) 90vw, 720px" />
+              <Image src={preview.image} alt={preview.imageAlt ?? `${preview.title} screenshot`} fill sizes="(max-width: 760px) 90vw, 720px" unoptimized />
             </div>
             <p className="badge">{preview.category}</p>
             <h2>{preview.title}</h2>
