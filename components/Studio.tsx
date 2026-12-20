@@ -53,6 +53,7 @@ function ImageUploader({ label, kind, onUploaded }: {
 }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   async function upload(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -61,14 +62,17 @@ function ImageUploader({ label, kind, onUploaded }: {
 
     setUploading(true);
     setError("");
+    setNotice("");
     try {
       const form = new FormData();
       form.set("image", file);
       form.set("kind", kind);
       const response = await fetch("/api/studio/upload", { method: "POST", body: form });
       if (!response.ok) throw new Error(await responseError(response));
-      const result = await response.json() as { src: string };
+      const result = await response.json() as { src: string; committed?: boolean };
       onUploaded(result.src);
+      setError("");
+      setNotice(result.committed ? "Added to GitHub; Vercel will redeploy this image." : "");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Image upload failed.");
     } finally {
@@ -83,6 +87,7 @@ function ImageUploader({ label, kind, onUploaded }: {
         <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} onChange={upload} />
       </label>
       {error && <span className="studio-inline-error">{error}</span>}
+      {notice && <span className="studio-inline-notice">{notice}</span>}
     </div>
   );
 }
@@ -97,6 +102,7 @@ export default function Studio() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const isLocalStudio = process.env.NODE_ENV === "development";
 
   const loadContent = useCallback(async () => {
     const response = await fetch("/api/studio/content", { cache: "no-store" });
@@ -157,7 +163,10 @@ export default function Studio() {
         body: JSON.stringify(content),
       });
       if (!response.ok) throw new Error(await responseError(response));
-      setMessage("Saved to this project. Review the changes, then commit and deploy when you’re ready.");
+      const result = await response.json() as { committed?: boolean };
+      setMessage(result.committed
+        ? "Saved to GitHub. Vercel will redeploy the portfolio with your changes."
+        : "Saved to this project. Review the changes, then commit and deploy when you’re ready.");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Unable to save changes.");
     } finally {
@@ -213,11 +222,13 @@ export default function Studio() {
       <div className="studio-page">
         <section className="studio-auth">
           <Link className="studio-back" href="/">← Back to portfolio</Link>
-          <p className="studio-eyebrow">PRIVATE / LOCAL ONLY</p>
+          <p className="studio-eyebrow">{isLocalStudio ? "PRIVATE / LOCAL ONLY" : "PRIVATE / LIVE SITE"}</p>
           <h1>{configured ? "Welcome back." : "Create your private login."}</h1>
           <p className="studio-intro">
             {configured
-              ? "Sign in to update your portfolio content and images on this computer."
+              ? isLocalStudio
+                ? "Sign in to update your portfolio content and images on this computer."
+                : "Sign in to update your portfolio content and images on the live site."
               : "This one-time setup creates a local account. Your password is stored as a hash and never committed."}
           </p>
           <form className="studio-form studio-login" onSubmit={authenticate}>
@@ -246,9 +257,13 @@ export default function Studio() {
         <header className="studio-header">
           <div>
             <Link className="studio-back" href="/">← View portfolio</Link>
-            <p className="studio-eyebrow">PRIVATE / LOCAL ONLY</p>
+            <p className="studio-eyebrow">{isLocalStudio ? "PRIVATE / LOCAL ONLY" : "PRIVATE / LIVE SITE"}</p>
             <h1>Portfolio studio</h1>
-            <p className="studio-intro">Edit content and upload images. Your changes are saved in this project, ready for your usual Git and deploy workflow.</p>
+            <p className="studio-intro">
+              {isLocalStudio
+                ? "Edit content and upload images. Your changes are saved in this project, ready for your usual Git and deploy workflow."
+                : "Edit content and upload images. Saves are committed to your GitHub repository and deployed to the live portfolio."}
+            </p>
           </div>
           <button type="button" className="studio-quiet-button" onClick={signOut}>Sign out</button>
         </header>

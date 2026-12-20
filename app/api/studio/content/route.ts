@@ -1,7 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
-import { hasStudioSession, isLocalStudioRequest, studioEnabled } from "@/lib/studio-auth";
+import { hasStudioSession, isStudioRequestAllowed, studioEnabled } from "@/lib/studio-auth";
+import { commitStudioFiles, readStudioRepositoryFile, StudioGitHubError } from "@/lib/studio-github";
 
 const DATA_DIR = join(process.cwd(), "data");
 const CATEGORY_VALUES = new Set(["Web", "ML/AI", "Tools", "Other"]);
@@ -131,6 +132,23 @@ function validContent(value: unknown): value is ContentBundle {
 }
 
 async function loadContent(): Promise<ContentBundle> {
+  if (process.env.NODE_ENV !== "development") {
+    const [site, projects, postcards, portfolioExtras] = await Promise.all([
+      readStudioRepositoryFile("data/site.json"),
+      readStudioRepositoryFile("data/projects.json"),
+      readStudioRepositoryFile("data/postcards.json"),
+      readStudioRepositoryFile("data/portfolio-extras.json"),
+    ]);
+    const extras = JSON.parse(portfolioExtras) as { certifications: Record<string, unknown>[]; codingProfiles: Record<string, unknown>[] };
+    return {
+      site: JSON.parse(site) as Record<string, unknown>,
+      projects: JSON.parse(projects) as Record<string, unknown>[],
+      postcards: JSON.parse(postcards) as Record<string, unknown>[],
+      certifications: extras.certifications,
+      codingProfiles: extras.codingProfiles,
+    };
+  }
+
   const [site, projects, postcards, portfolioExtras] = await Promise.all([
     readFile(join(DATA_DIR, "site.json"), "utf8"),
     readFile(join(DATA_DIR, "projects.json"), "utf8"),
@@ -148,16 +166,23 @@ async function loadContent(): Promise<ContentBundle> {
 }
 
 export async function GET(request: Request) {
-  if (!studioEnabled() || !isLocalStudioRequest(request)) {
-    return NextResponse.json({ error: "The local studio is unavailable." }, { status: 404 });
+  if (!studioEnabled() || !isStudioRequestAllowed(request)) {
+    return NextResponse.json({ error: "The studio is unavailable." }, { status: 404 });
   }
   if (!await hasStudioSession()) return NextResponse.json({ error: "Sign in to continue." }, { status: 401 });
-  return NextResponse.json(await loadContent());
+  try {
+    return NextResponse.json(await loadContent(), { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    if (error instanceof StudioGitHubError) {
+      return NextResponse.json({ error: error.message }, { status: 502 });
+    }
+    throw error;
+  }
 }
 
 export async function PUT(request: Request) {
-  if (!studioEnabled() || !isLocalStudioRequest(request)) {
-    return NextResponse.json({ error: "The local studio is unavailable." }, { status: 404 });
+  if (!studioEnabled() || !isStudioRequestAllowed(request)) {
+    return NextResponse.json({ error: "The studio is unavailable." }, { status: 404 });
   }
   if (!await hasStudioSession()) return NextResponse.json({ error: "Sign in to continue." }, { status: 401 });
   const length = Number(request.headers.get("content-length") ?? 0);
@@ -169,11 +194,25 @@ export async function PUT(request: Request) {
   }
 
   const { certifications, codingProfiles, ...coreContent } = content;
-  await Promise.all([
-    writeFile(join(DATA_DIR, "site.json"), `${JSON.stringify(coreContent.site, null, 2)}\n`, "utf8"),
-    writeFile(join(DATA_DIR, "projects.json"), `${JSON.stringify(coreContent.projects, null, 2)}\n`, "utf8"),
-    writeFile(join(DATA_DIR, "postcards.json"), `${JSON.stringify(coreContent.postcards, null, 2)}\n`, "utf8"),
-    writeFile(join(DATA_DIR, "portfolio-extras.json"), `${JSON.stringify({ certifications, codingProfiles }, null, 2)}\n`, "utf8"),
-  ]);
-  return NextResponse.json({ saved: true });
+  const files = [
+    { path: "data/site.json", content: `${JSON.stringify(coreContent.site, null, 2)}\n` },
+    { path: "data/projects.json", content: `${JSON.stringify(coreContent.projects, null, 2)}\n` },
+    { path: "data/postcards.json", content: `${JSON.stringify(coreContent.postcards, null, 2)}\n` },
+    { path: "data/portfolio-extras.json", content: `${JSON.stringify({ certifications, codingProfiles }, null, 2)}\n` },
+  ];
+
+  if (process.env.NODE_ENV === "development") {
+    await Promise.all(files.map((file) => writeFile(join(process.cwd(), file.path), file.content, "utf8")));
+    return NextResponse.json({ saved: true, committed: false });
+  }
+
+  try {
+    const commit = await commitStudioFiles(files, "Update portfolio content from Studio");
+    return NextResponse.json({ saved: true, committed: true, commitUrl: commit.url });
+  } catch (error) {
+    if (error instanceof StudioGitHubError) {
+      return NextResponse.json({ error: error.message }, { status: 502 });
+    }
+    throw error;
+  }
 }

@@ -9,9 +9,23 @@ npm run dev                  # http://localhost:3000 (local machine only)
 ```
 
 ### Update portfolio content locally
-Open [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git), and the studio is disabled outside development.
+Open [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git).
 
-The studio edits your profile, projects, postcard albums, full-length certificate images, and coding-platform usernames, and saves uploaded JPEG, PNG, or WebP images under `public/images/`. Use **Save changes**, review the changed files, then commit, push, and deploy them through the usual Git workflow. The deployed portfolio receives the content and images, but does not expose the studio or its write APIs. LeetCode and CodeChef stats, HackerRank badge details, and GitHub project stars are loaded from public profile services and may be temporarily unavailable.
+The studio edits your profile, projects, postcard albums, full-length certificate images, and coding-platform usernames. Local uploads are saved under `public/images/`; use **Save changes**, review the files, then commit, push, and deploy them through Git.
+
+### Enable the private Studio on Vercel
+The deployed Studio is disabled until all required production environment variables are configured. In Vercel → Project → Settings → Environment Variables, add these for **Production**:
+
+| Variable | Value |
+| --- | --- |
+| `STUDIO_AUTH_CONFIG` | The complete JSON from your local `.studio-auth.json` file. Keep this secret; it contains the password hash and session signing key. |
+| `STUDIO_GITHUB_TOKEN` | A fine-grained GitHub token limited to this repository with **Contents: Read and write** permission. Never commit or share the token. |
+| `STUDIO_GITHUB_REPOSITORY` | `Sashank096/sashank-reddy-portfolio` |
+| `STUDIO_PUBLIC_ORIGIN` | `https://sashank-reddy-portfolio.vercel.app` |
+
+`STUDIO_GITHUB_BRANCH` defaults to `main`. Studio-created commits use the repository owner's GitHub noreply identity by default; `STUDIO_GIT_AUTHOR_NAME` and `STUDIO_GIT_AUTHOR_EMAIL` can override it. Redeploy after adding the variables. Then sign in at `/studio` on the live site. Saving content commits the JSON files to GitHub and triggers Vercel deployment; uploading an image commits it to GitHub immediately. Production uploads are limited to 4 MB to fit Vercel's request-size limit. The studio APIs require the configured HTTPS origin, a valid session, and the GitHub token.
+
+LeetCode and CodeChef stats, HackerRank badge details, and GitHub project stars are loaded from public profile services and may be temporarily unavailable.
 
 ## Contact form → your inbox (Resend, free)
 1. Sign up at https://resend.com using **sathisashankreddy@gmail.com** (the free test sender only delivers to your own sign-up email).

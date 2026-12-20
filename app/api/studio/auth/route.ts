@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { consumeRateLimit, requestAddress } from "@/lib/rate-limit";
 import {
   clearStudioSession,
   createStudioAccount,
   hasStudioSession,
-  isLocalStudioRequest,
+  isStudioRequestAllowed,
   readStudioAuth,
   setStudioSession,
   studioEnabled,
@@ -11,21 +12,33 @@ import {
 } from "@/lib/studio-auth";
 
 function unavailable() {
-  return NextResponse.json({ error: "The local studio is unavailable." }, { status: 404 });
+  return NextResponse.json({ error: "The studio is unavailable." }, { status: 404 });
 }
 
 export async function GET(request: Request) {
-  if (!studioEnabled() || !isLocalStudioRequest(request)) return unavailable();
-  return NextResponse.json({
-    configured: Boolean(await readStudioAuth()),
-    authenticated: await hasStudioSession(),
-  });
+  if (!studioEnabled() || !isStudioRequestAllowed(request)) return unavailable();
+  return NextResponse.json(
+    {
+      configured: Boolean(await readStudioAuth()),
+      authenticated: await hasStudioSession(),
+    },
+    { headers: { "Cache-Control": "private, no-store" } },
+  );
 }
 
 export async function POST(request: Request) {
-  if (!studioEnabled() || !isLocalStudioRequest(request)) return unavailable();
+  if (!studioEnabled() || !isStudioRequestAllowed(request)) return unavailable();
+  if (!consumeRateLimit(`studio-login:${requestAddress(request)}`, 10, 15 * 60 * 1000)) {
+    return NextResponse.json({ error: "Too many sign-in attempts. Try again in 15 minutes." }, { status: 429 });
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > 10_000) {
+    return NextResponse.json({ error: "Sign-in request is too large." }, { status: 413 });
+  }
   const body = await request.json() as { email?: unknown; password?: unknown };
-  if (typeof body.email !== "string" || typeof body.password !== "string") {
+  if (typeof body.email !== "string"
+    || body.email.length > 254
+    || typeof body.password !== "string"
+    || body.password.length > 1024) {
     return NextResponse.json({ error: "Enter your email and password." }, { status: 400 });
   }
 
@@ -54,7 +67,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!studioEnabled() || !isLocalStudioRequest(request)) return unavailable();
+  if (!studioEnabled() || !isStudioRequestAllowed(request)) return unavailable();
   await clearStudioSession();
   return NextResponse.json({ authenticated: false });
 }
