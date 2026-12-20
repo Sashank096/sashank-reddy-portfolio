@@ -6,9 +6,9 @@ import { site } from "@/data/site";
 import { CloseIcon, MenuIcon, SearchIcon } from "./ui/Icons";
 
 const links = [
+  { href: "/#about", label: "About" },
   { href: "/#projects", label: "Projects" },
   { href: "/#coding", label: "Coding" },
-  { href: "/#about", label: "About" },
   { href: "/#certificates", label: "Certificates" },
   { href: "/#skills", label: "Skills" },
   { href: "/#postcards", label: "Postcards" },
