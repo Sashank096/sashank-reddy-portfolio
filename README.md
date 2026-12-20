@@ -1,4 +1,4 @@
-# Sashank Reddy Sathi — Portfolio
+# Sashank Reddy Sathi —  Portfolio
 
 Next.js 15 (App Router) + TypeScript. The homepage leads with About, followed by horizontally scrollable project cards and a certificate gallery, with persistent dark/light themes, global search, project filters, and a contact form.
 
