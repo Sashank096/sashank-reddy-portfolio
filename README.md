@@ -11,6 +11,8 @@ npm run dev                  # http://localhost:3000 (local machine only)
 ### Update portfolio content locally
 Open [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git).
 
+https://sashank-reddy-portfolio.vercel.app/studio
+
 The studio edits your profile, projects, postcard albums, full-length certificate images, and coding-platform usernames. Local uploads are saved under `public/images/`; use **Save changes**, review the files, then commit, push, and deploy them through Git.
 
 ### Enable the private Studio on Vercel
