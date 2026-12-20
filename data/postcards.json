@@ -29,7 +29,13 @@
     "id": "album-3",
     "month": "October 2026",
     "title": "Postcard album 03",
-    "photos": 0,
-    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
+    "photos": 1,
+    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)",
+    "images": [
+      {
+        "src": "/images/postcards/6ecb68da-4950-49ae-99a5-a085136727f9.jpg",
+        "alt": ""
+      }
+    ]
   }
 ]

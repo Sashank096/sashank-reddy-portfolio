@@ -37,8 +37,17 @@
     }
   ],
   "codingProfiles": [
-    { "platform": "hackerrank", "username": "" },
-    { "platform": "leetcode", "username": "" },
-    { "platform": "codechef", "username": "" }
+    {
+      "platform": "hackerrank",
+      "username": ""
+    },
+    {
+      "platform": "leetcode",
+      "username": ""
+    },
+    {
+      "platform": "codechef",
+      "username": ""
+    }
   ]
 }
