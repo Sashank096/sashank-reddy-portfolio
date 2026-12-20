@@ -71,7 +71,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
       )}
 
       {visibleProjects.length ? (
-        <div className="grid">
+        <div className="project-gallery" role="list" aria-label="Projects; scroll horizontally to browse" tabIndex={0}>
           <AnimatePresence mode="popLayout" initial={false}>
           {visibleProjects.map((project, index) => (
             <motion.article
@@ -82,6 +82,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
               whileHover={{ y: -6 }}
               transition={{ layout: { duration: 0.35 }, opacity: { duration: 0.25 }, y: { duration: 0.35, delay: index * 0.06 } }}
               className="pcard project-card"
+              role="listitem"
               id={project.id}
               key={project.id}
               onPointerMove={(event) => {

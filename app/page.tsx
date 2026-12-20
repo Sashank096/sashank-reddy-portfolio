@@ -70,6 +70,17 @@ export default function Home() {
       <Hero />
 
       <div className="container portfolio-content">
+        <section className="portfolio-section" id="about" aria-labelledby="about-me-title">
+          <Reveal>
+            <SectionHeading eyebrow="THE PERSON BEHIND THE WORK" title="ABOUT ME" note="A focused builder, lifelong learner, and technology enthusiast." />
+            <div className="about-layout">
+              <About />
+              <IdCard photo={idPhoto} />
+            </div>
+            <div className="experience-wrap"><Experience /></div>
+          </Reveal>
+        </section>
+
         <section className="portfolio-section" id="projects" aria-labelledby="projects-title">
           <Reveal>
             <SectionHeading eyebrow="SELECTED WORK / 01—05" title="PROJECTS" note="Real problems. Thoughtful experiments. Useful outcomes." />
@@ -81,17 +92,6 @@ export default function Home() {
           <Reveal>
             <SectionHeading eyebrow="PRACTICE / PROGRESS" title="CODING PROFILES" note="Live progress from my competitive programming profiles." />
             <CodingProfiles />
-          </Reveal>
-        </section>
-
-        <section className="portfolio-section" id="about" aria-labelledby="about-me-title">
-          <Reveal>
-            <SectionHeading eyebrow="THE PERSON BEHIND THE WORK" title="ABOUT ME" note="A focused builder, lifelong learner, and technology enthusiast." />
-            <div className="about-layout">
-              <About />
-              <IdCard photo={idPhoto} />
-            </div>
-            <div className="experience-wrap"><Experience /></div>
           </Reveal>
         </section>
 
