@@ -1,13 +1,6 @@
 {
   "certifications": [
     {
-      "id": "microsoft-sql-ai-developer",
-      "title": "Microsoft Certified: SQL AI Developer Associate",
-      "issuer": "Microsoft",
-      "issuedAt": "",
-      "image": "/images/certificates/cab5c5e2-bbc6-4e55-b84d-40405dd27600.jpg"
-    },
-    {
       "id": "aws-machine-learning-fundamentals",
       "title": "Fundamentals of Machine Learning and Artificial Intelligence",
       "issuer": "AWS",
