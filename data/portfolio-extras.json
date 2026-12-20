@@ -1,32 +1,25 @@
 {
   "certifications": [
     {
-      "id": "aws-machine-learning-fundamentals",
-      "title": "Fundamentals of Machine Learning and Artificial Intelligence",
-      "issuer": "AWS",
-      "issuedAt": "",
-      "image": ""
-    },
-    {
       "id": "deloitte-data-analytics",
       "title": "Data Analytics Job Simulation",
       "issuer": "Deloitte Australia / Forage",
       "issuedAt": "",
-      "image": ""
+      "image": "/images/certificates/1d5ecc43-9a85-4980-94a1-3701716d06dd.jpg"
     },
     {
       "id": "tata-genai-data-analytics",
       "title": "GenAI Powered Data Analytics Job Simulation",
       "issuer": "Tata / Forage",
       "issuedAt": "",
-      "image": ""
+      "image": "/images/certificates/912a2115-92e1-4dfc-b624-ac08bfda5856.jpg"
     },
     {
       "id": "coursera-agile-engineering",
       "title": "Agile Software Engineering",
       "issuer": "Coursera",
       "issuedAt": "",
-      "image": ""
+      "image": "/images/certificates/e3225bcd-5f98-4170-86ca-643e4ae00adc.jpg"
     }
   ],
   "codingProfiles": [
