@@ -45,90 +45,116 @@ function isStringArray(value: unknown, maxItems: number, maxText: number): value
   return Array.isArray(value) && value.length <= maxItems && value.every((item) => isText(item, maxText));
 }
 
-function validContent(value: unknown): value is ContentBundle {
+function contentValidationErrors(value: unknown): string[] {
+  const errors: string[] = [];
   if (!isRecord(value)
     || !isRecord(value.site)
     || !Array.isArray(value.projects)
     || !Array.isArray(value.postcards)
     || !Array.isArray(value.certifications)
     || !Array.isArray(value.codingProfiles)) {
-    return false;
+    return ["Content bundle is missing a required section."];
   }
 
   const site = value.site;
   const siteTextFields = ["name", "short", "tagline", "support", "email", "phone", "phoneDisplay", "city", "state", "resume"];
-  if (!siteTextFields.every((field) => isText(site[field]))
-    || !isStringArray(site.about, 20, 2000)
-    || !isWebUrl(site.url)
-    || !isWebUrl(site.github)
-    || !isWebUrl(site.linkedin)
-    || !isImagePath(site.photo)) return false;
+  for (const field of siteTextFields) {
+    if (!isText(site[field])) errors.push(`Profile > ${field} must be text no longer than 5,000 characters.`);
+  }
+  if (!isStringArray(site.about, 20, 2000)) errors.push("Profile > about must contain up to 20 paragraphs, each no longer than 2,000 characters.");
+  for (const field of ["url", "github", "linkedin"]) {
+    if (!isWebUrl(site[field])) errors.push(`Profile > ${field} must be a valid HTTP or HTTPS URL.`);
+  }
+  if (!isImagePath(site.photo)) errors.push("Profile > photo must be an image path beginning with /images/.");
 
   const projectIds = new Set<string>();
-  const projectsAreValid = value.projects.length <= 100 && value.projects.every((project) => {
-    if (!isRecord(project)
-      || typeof project.id !== "string"
-      || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(project.id)
-      || projectIds.has(project.id)
-      || !isText(project.title, 200)
-      || typeof project.category !== "string"
-      || !CATEGORY_VALUES.has(project.category)
-      || !isText(project.description, 2000)
-      || !isStringArray(project.tags, 30, 80)
-      || !isImagePath(project.image)
-      || (project.imageAlt !== undefined && !isText(project.imageAlt, 300))
-      || !isWebUrl(project.codeUrl)
-      || (project.liveUrl !== undefined && !isWebUrl(project.liveUrl))) return false;
-    projectIds.add(project.id);
-    return true;
+  if (value.projects.length > 100) errors.push("Projects cannot contain more than 100 entries.");
+  value.projects.forEach((project, index) => {
+    const label = `Projects > ${index + 1}`;
+    if (!isRecord(project)) {
+      errors.push(`${label} must be an object.`);
+      return;
+    }
+    if (typeof project.id !== "string" || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(project.id)) errors.push(`${label} > URL slug may contain lowercase letters, numbers, and hyphens only.`);
+    else if (projectIds.has(project.id)) errors.push(`${label} > URL slug must be unique.`);
+    if (typeof project.id === "string") projectIds.add(project.id);
+    if (!isText(project.title, 200)) errors.push(`${label} > title must be text no longer than 200 characters.`);
+    if (typeof project.category !== "string" || !CATEGORY_VALUES.has(project.category)) errors.push(`${label} > category is invalid.`);
+    if (!isText(project.description, 2000)) errors.push(`${label} > description must be text no longer than 2,000 characters.`);
+    if (!isStringArray(project.tags, 30, 80)) errors.push(`${label} > technologies must contain up to 30 entries, each no longer than 80 characters.`);
+    if (!isImagePath(project.image)) errors.push(`${label} > image must be an image path beginning with /images/.`);
+    if (project.imageAlt !== undefined && !isText(project.imageAlt, 300)) errors.push(`${label} > image alt text must be no longer than 300 characters.`);
+    if (!isWebUrl(project.codeUrl)) errors.push(`${label} > GitHub/code URL must be a valid HTTP or HTTPS URL.`);
+    if (project.liveUrl !== undefined && project.liveUrl !== "" && !isWebUrl(project.liveUrl)) errors.push(`${label} > live URL must be a valid HTTP or HTTPS URL, or left blank.`);
   });
-  if (!projectsAreValid) return false;
+  if (errors.length) return errors;
 
   const postcardIds = new Set<string>();
-  const postcardsAreValid = value.postcards.length <= 100 && value.postcards.every((album) => {
-    if (!isRecord(album)
-      || typeof album.id !== "string"
-      || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(album.id)
-      || postcardIds.has(album.id)
-      || !isText(album.month, 100)
-      || !isText(album.title, 200)
-      || (album.description !== undefined && !isText(album.description, 2000))
-      || !isText(album.theme, 300)
-      || !Array.isArray(album.images)
-      || album.images.length > 50) return false;
-    postcardIds.add(album.id);
-    return album.images.every((photo) => isRecord(photo) && isImagePath(photo.src) && isText(photo.alt, 300));
+  if (value.postcards.length > 100) errors.push("Postcards cannot contain more than 100 albums.");
+  value.postcards.forEach((album, index) => {
+    const label = `Postcards > ${index + 1}`;
+    if (!isRecord(album)) {
+      errors.push(`${label} must be an object.`);
+      return;
+    }
+    if (typeof album.id !== "string" || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(album.id)) errors.push(`${label} > ID may contain lowercase letters, numbers, and hyphens only.`);
+    else if (postcardIds.has(album.id)) errors.push(`${label} > ID must be unique.`);
+    if (typeof album.id === "string") postcardIds.add(album.id);
+    if (!isText(album.month, 100)) errors.push(`${label} > date/occasion must be no longer than 100 characters.`);
+    if (!isText(album.title, 200)) errors.push(`${label} > title must be no longer than 200 characters.`);
+    if (album.description !== undefined && !isText(album.description, 2000)) errors.push(`${label} > description must be no longer than 2,000 characters.`);
+    if (!isText(album.theme, 300)) errors.push(`${label} > theme is invalid.`);
+    if (!Array.isArray(album.images) || album.images.length > 50) {
+      errors.push(`${label} > photos must contain up to 50 images.`);
+      return;
+    }
+    album.images.forEach((photo, photoIndex) => {
+      if (!isRecord(photo) || !isImagePath(photo.src) || !isText(photo.alt, 300)) {
+        errors.push(`${label} > photo ${photoIndex + 1} needs an /images/ path and alt text no longer than 300 characters.`);
+      }
+    });
   });
-  if (!postcardsAreValid) return false;
+  if (errors.length) return errors;
 
   const certificateIds = new Set<string>();
-  const certificationsAreValid = value.certifications.length <= 100 && value.certifications.every((certificate) => {
-    if (!isRecord(certificate)
-      || typeof certificate.id !== "string"
-      || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(certificate.id)
-      || certificateIds.has(certificate.id)
-      || !isText(certificate.title, 300)
-      || !isText(certificate.issuer, 200)
-      || !isText(certificate.issuedAt, 100)
-      || !isText(certificate.image, 300)
-      || (certificate.image !== "" && !isImagePath(certificate.image))) return false;
-    certificateIds.add(certificate.id);
-    return true;
+  if (value.certifications.length > 100) errors.push("Credentials cannot contain more than 100 certificates.");
+  value.certifications.forEach((certificate, index) => {
+    const label = `Credentials > certificate ${index + 1}`;
+    if (!isRecord(certificate)) {
+      errors.push(`${label} must be an object.`);
+      return;
+    }
+    if (typeof certificate.id !== "string" || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(certificate.id)) errors.push(`${label} > ID may contain lowercase letters, numbers, and hyphens only.`);
+    else if (certificateIds.has(certificate.id)) errors.push(`${label} > ID must be unique.`);
+    if (typeof certificate.id === "string") certificateIds.add(certificate.id);
+    if (!isText(certificate.title, 300)) errors.push(`${label} > name must be no longer than 300 characters.`);
+    if (!isText(certificate.issuer, 200)) errors.push(`${label} > issuer must be no longer than 200 characters.`);
+    if (!isText(certificate.issuedAt, 100)) errors.push(`${label} > issue date must be no longer than 100 characters.`);
+    if (!isText(certificate.image, 300) || (certificate.image !== "" && !isImagePath(certificate.image))) errors.push(`${label} > image must be blank or an /images/ path.`);
   });
-  if (!certificationsAreValid || value.codingProfiles.length !== CODING_PLATFORMS.size) return false;
-
+  if (value.codingProfiles.length !== CODING_PLATFORMS.size) errors.push("Coding profiles must include HackerRank, LeetCode, and CodeChef exactly once.");
   const profilePlatforms = new Set<string>();
-  return value.codingProfiles.every((profile) => {
+  value.codingProfiles.forEach((profile, index) => {
+    const label = `Credentials > coding profile ${index + 1}`;
     if (!isRecord(profile)
       || typeof profile.platform !== "string"
       || !CODING_PLATFORMS.has(profile.platform)
-      || profilePlatforms.has(profile.platform)
-      || typeof profile.username !== "string"
-      || profile.username.length > 80
-      || (profile.username !== "" && !/^[a-zA-Z0-9._-]+$/.test(profile.username))) return false;
+      || profilePlatforms.has(profile.platform)) {
+      errors.push(`${label} has an invalid or duplicate platform.`);
+      return;
+    }
     profilePlatforms.add(profile.platform);
-    return true;
+    if (typeof profile.username !== "string"
+      || profile.username.length > 80
+      || (profile.username !== "" && !/^[a-zA-Z0-9._-]+$/.test(profile.username))) {
+      errors.push(`${label} > username may contain letters, numbers, dots, underscores, and hyphens only (up to 80 characters).`);
+    }
   });
+  return errors;
+}
+
+function validContent(value: unknown): value is ContentBundle {
+  return contentValidationErrors(value).length === 0;
 }
 
 async function loadContent(): Promise<ContentBundle> {
@@ -190,7 +216,10 @@ export async function PUT(request: Request) {
 
   const content: unknown = await request.json();
   if (!validContent(content)) {
-    return NextResponse.json({ error: "Some content is invalid. Check the fields and try again." }, { status: 400 });
+    const validationErrors = contentValidationErrors(content);
+    return NextResponse.json({
+      error: `Some content is invalid: ${validationErrors.join(" ")}`,
+    }, { status: 400 });
   }
 
   const { certifications, codingProfiles, ...coreContent } = content;
