@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { projects, type Category } from "@/data/projects";
 import Button from "./ui/Button";
@@ -15,6 +15,23 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | Category>("All");
   const [preview, setPreview] = useState<Project | null>(null);
+  const [projectStars, setProjectStars] = useState<Record<string, number>>({});
+  const [starsError, setStarsError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/project-stars", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json() as { stars?: Record<string, number>; error?: string };
+        if (!response.ok) throw new Error(result.error ?? "Project star counts are temporarily unavailable.");
+        setProjectStars(result.stars ?? {});
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setStarsError(error instanceof Error ? error.message : "Project star counts are temporarily unavailable.");
+      });
+    return () => controller.abort();
+  }, []);
 
   const visibleProjects = useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -91,6 +108,11 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
                 <ul className="tags" aria-label="Project technologies">
                   {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
+                {projectStars[project.id] !== undefined && (
+                  <p className="project-stars" aria-label={`${projectStars[project.id].toLocaleString()} GitHub stars`}>
+                    <span aria-hidden="true">★</span> {projectStars[project.id].toLocaleString()} stars
+                  </p>
+                )}
                 <div className={`row-actions project-actions${project.liveUrl ? "" : " code-only"}`}>
                   <Button href={project.codeUrl} external><GitHubIcon size={16} /> Code</Button>
                   {project.liveUrl && <Button href={project.liveUrl} external variant="ghost">Live</Button>}
@@ -106,6 +128,7 @@ export default function Projects({ searchable = false }: { searchable?: boolean 
           <Button variant="ghost" onClick={() => { setQuery(""); setCategory("All"); }}>Clear filters</Button>
         </div>
       )}
+      {starsError && <p className="project-stars-error" role="status">{starsError}</p>}
       <Modal open={!!preview} onClose={() => setPreview(null)} title={preview?.title ?? "Project preview"}>
         {preview && (
           <div className="project-preview-modal">

@@ -1,0 +1,44 @@
+{
+  "certifications": [
+    {
+      "id": "microsoft-sql-ai-developer",
+      "title": "Microsoft Certified: SQL AI Developer Associate",
+      "issuer": "Microsoft",
+      "issuedAt": "",
+      "image": ""
+    },
+    {
+      "id": "aws-machine-learning-fundamentals",
+      "title": "Fundamentals of Machine Learning and Artificial Intelligence",
+      "issuer": "AWS",
+      "issuedAt": "",
+      "image": ""
+    },
+    {
+      "id": "deloitte-data-analytics",
+      "title": "Data Analytics Job Simulation",
+      "issuer": "Deloitte Australia / Forage",
+      "issuedAt": "",
+      "image": ""
+    },
+    {
+      "id": "tata-genai-data-analytics",
+      "title": "GenAI Powered Data Analytics Job Simulation",
+      "issuer": "Tata / Forage",
+      "issuedAt": "",
+      "image": ""
+    },
+    {
+      "id": "coursera-agile-engineering",
+      "title": "Agile Software Engineering",
+      "issuer": "Coursera",
+      "issuedAt": "",
+      "image": ""
+    }
+  ],
+  "codingProfiles": [
+    { "platform": "hackerrank", "username": "" },
+    { "platform": "leetcode", "username": "" },
+    { "platform": "codechef", "username": "" }
+  ]
+}

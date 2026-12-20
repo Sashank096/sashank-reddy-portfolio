@@ -1,3 +1,5 @@
+import { certifications } from "./portfolio-extras";
+
 export const education = {
   degree: "B.Tech in Artificial Intelligence & Machine Learning",
   school: "Aditya University, Surampalem",
@@ -17,10 +19,4 @@ export const experience = [
   },
 ];
 
-export const certifications = [
-  "Microsoft Certified: SQL AI Developer Associate",
-  "AWS — Fundamentals of Machine Learning and Artificial Intelligence",
-  "Deloitte Australia — Data Analytics Job Simulation (Forage)",
-  "Tata — GenAI Powered Data Analytics Job Simulation (Forage)",
-  "Coursera — Agile Software Engineering",
-];
+export { certifications };

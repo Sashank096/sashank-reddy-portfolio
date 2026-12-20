@@ -1,7 +1,9 @@
 node_modules
 .next
+.next-studio/
 .env*
 !.env.example
+.studio-auth.json
 next-env.d.ts
 .vercel
 *.tsbuildinfo

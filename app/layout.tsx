@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
-import SearchPalette from "@/components/SearchPalette";
+import SiteChrome from "@/components/SiteChrome";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -37,11 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Navbar />
-        <SmoothScroll />
-        <main id="main">{children}</main>
-        <Footer />
-        <SearchPalette />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

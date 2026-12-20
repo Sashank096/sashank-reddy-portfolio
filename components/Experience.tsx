@@ -1,4 +1,4 @@
-import { certifications, education, experience } from "@/data/experience";
+import { education, experience } from "@/data/experience";
 import Card from "./ui/Card";
 
 export default function Experience() {
@@ -20,12 +20,6 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <h2 className="display sub">Certifications</h2>
-        <ul className="bullets">
-          {certifications.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
       </Card>
       <Card>
         <h2 className="display">Education</h2>

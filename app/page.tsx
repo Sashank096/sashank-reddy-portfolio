@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
 import About from "@/components/About";
+import Certificates from "@/components/Certificates";
 import Contact from "@/components/Contact";
+import CodingProfiles from "@/components/CodingProfiles";
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import IdCard from "@/components/IdCard";
@@ -75,6 +77,13 @@ export default function Home() {
           </Reveal>
         </section>
 
+        <section className="portfolio-section" id="coding" aria-labelledby="coding-profiles-title">
+          <Reveal>
+            <SectionHeading eyebrow="PRACTICE / PROGRESS" title="CODING PROFILES" note="Live progress from my competitive programming profiles." />
+            <CodingProfiles />
+          </Reveal>
+        </section>
+
         <section className="portfolio-section" id="about" aria-labelledby="about-me-title">
           <Reveal>
             <SectionHeading eyebrow="THE PERSON BEHIND THE WORK" title="ABOUT ME" note="A focused builder, lifelong learner, and technology enthusiast." />
@@ -83,6 +92,13 @@ export default function Home() {
               <IdCard photo={idPhoto} />
             </div>
             <div className="experience-wrap"><Experience /></div>
+          </Reveal>
+        </section>
+
+        <section className="portfolio-section" id="certificates" aria-labelledby="certificates-title">
+          <Reveal>
+            <SectionHeading eyebrow="LEARNING / RECOGNITION" title="CERTIFICATES" note="A few milestones from my learning journey." />
+            <Certificates />
           </Reveal>
         </section>
 

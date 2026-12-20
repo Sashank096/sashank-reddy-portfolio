@@ -31,6 +31,7 @@ export default function Postcards() {
               <div className="postcard-info">
                 <p className="postcard-month">{album.month}</p>
                 <h3>{album.title}</h3>
+                {album.description && <p className="postcard-description">{album.description}</p>}
                 <p>{photos.length ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"}` : "Photos coming soon"}</p>
               </div>
               {photos.length > 0 && (

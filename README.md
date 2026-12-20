@@ -5,9 +5,13 @@ Next.js 15 (App Router) + TypeScript. A cinematic, single-page portfolio with pe
 ## Run locally
 ```bash
 npm install
-cp .env.example .env.local   # then add your Resend key (and optional OpenAI key)
-npm run dev                  # http://localhost:3000
+npm run dev                  # http://localhost:3000 (local machine only)
 ```
+
+### Update portfolio content locally
+Open [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git), and the studio is disabled outside development.
+
+The studio edits your profile, projects, postcard albums, full-length certificate images, and coding-platform usernames, and saves uploaded JPEG, PNG, or WebP images under `public/images/`. Use **Save changes**, review the changed files, then commit, push, and deploy them through the usual Git workflow. The deployed portfolio receives the content and images, but does not expose the studio or its write APIs. LeetCode and CodeChef stats, HackerRank badge details, and GitHub project stars are loaded from public profile services and may be temporarily unavailable.
 
 ## Contact form → your inbox (Resend, free)
 1. Sign up at https://resend.com using **sathisashankreddy@gmail.com** (the free test sender only delivers to your own sign-up email).
@@ -28,7 +32,8 @@ Push to GitHub → import the repo on Vercel → add the two variables → Deplo
 | Name, bio, email, phone, links | `data/site.ts` |
 | Projects (GitHub/live links, tags) | `data/projects.ts` |
 | Skills | `data/skills.ts` |
-| Education, internship, certifications | `data/experience.ts` |
+| Education and internship | `data/experience.ts` |
+| Certificates, coding-platform usernames, and certificate images | `data/portfolio-extras.json` (or Portfolio Studio) |
 | Profile photo | `public/images/profile.jpg` |
 | Optional hero cutout | `public/images/hero-cutout.png` (transparent PNG, about 900×1100 px) |
 | Optional ID-card portrait | `public/images/id-card.jpg` (portrait JPG, about 700×900 px) |
