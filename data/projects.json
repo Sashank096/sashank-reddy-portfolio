@@ -1,21 +1,5 @@
 [
   {
-    "id": "hiresprint",
-    "title": "HireSprint — Career Workspace",
-    "category": "Web",
-    "description": "A full-stack career workspace for job discovery, resume management, application tracking, interview preparation, and skill development.",
-    "tags": [
-      "React",
-      "TypeScript",
-      "Supabase",
-      "Vite"
-    ],
-    "image": "/images/projects/hiresprint.svg",
-    "imageAlt": "Illustrative HireSprint dashboard panel with job-search metrics, pipeline progress, and a highlighted match",
-    "codeUrl": "https://github.com/Sashank096/HireSprint",
-    "liveUrl": "https://hire-sprint-eight.vercel.app"
-  },
-  {
     "id": "unanimous",
     "title": "UNANIMOUS — Resume, ATS & Portfolio Builder",
     "category": "Web",
@@ -26,7 +10,7 @@
       "Supabase",
       "Google Gemini"
     ],
-    "image": "/images/projects/unanimous.jpg",
+    "image": "/images/projects/d72a3d20-d2ca-455c-bc87-60b4c552694c.png",
     "codeUrl": "https://github.com/Sashank096/unanimous",
     "liveUrl": "https://unanimous-topaz.vercel.app"
   },
