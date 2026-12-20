@@ -54,7 +54,7 @@
     "category": "Web",
     "description": "A Streamlit dashboard for social-post sentiment, engagement metrics, and trending-keyword analysis.",
     "tags": ["Python", "Streamlit", "TextBlob", "Matplotlib"],
-    "image": "/images/projects/social.png",
+    "image": "/images/projects/social.svg",
     "codeUrl": "https://github.com/Sashank096/social-media-data-analysis",
     "liveUrl": "https://social-media-analysis-tharun.streamlit.app"
   }
