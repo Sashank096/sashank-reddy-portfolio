@@ -34,6 +34,13 @@
       "issuer": "Coursera",
       "issuedAt": "",
       "image": "/images/certificates/94070c5b-6082-4369-a71e-aaba28daa72a.jpg"
+    },
+    {
+      "id": "certificate-1797829866772",
+      "title": "Internship 7.0 (B3) Hospital Performance Intelligence System for Operational and Patient Care Analytics",
+      "issuer": "Infosys Springboard",
+      "issuedAt": "",
+      "image": "/images/certificates/22b72e17-cc85-42f0-b962-727ddc18a173.jpg"
     }
   ],
   "codingProfiles": [
