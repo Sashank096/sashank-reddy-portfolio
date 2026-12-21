@@ -9,7 +9,7 @@ npm run dev                  # http://localhost:3000 (local machine only)
 ```
 
 ### Update portfolio content locally
-Open [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git).
+Open  [http://localhost:3000/studio](http://localhost:3000/studio) while the local server is running. The first visit lets you create a private email/password login; choose a password with at least 12 characters. The account is stored locally in `.studio-auth.json` (ignored by Git).
 
 https://sashank-reddy-portfolio.vercel.app/studio
 
