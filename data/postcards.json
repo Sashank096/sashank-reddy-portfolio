@@ -24,5 +24,19 @@
       }
     ],
     "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
+  },
+  {
+    "id": "album-1797846460554",
+    "month": "July 2026",
+    "title": "MyCareernet Campus Ambassador Programme",
+    "description": "Part of the MyCareernet Campus Ambassador Programme, connecting with fellow student leaders and mentors during a live leaderboard review session hosted by Suchismita Pal (MyCareernet). Ranked at the top of the cohort (Tier 1 - Explorer) with consistent engagement across LinkedIn posts, reposts, and community activities.",
+    "photos": 1,
+    "images": [
+      {
+        "src": "/images/postcards/6918d180-ffdb-497a-9a8e-075547b58714.jpg",
+        "alt": ""
+      }
+    ],
+    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
   }
 ]
