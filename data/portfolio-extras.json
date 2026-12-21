@@ -20,6 +20,13 @@
       "issuer": "Coursera",
       "issuedAt": "",
       "image": "/images/certificates/e3225bcd-5f98-4170-86ca-643e4ae00adc.jpg"
+    },
+    {
+      "id": "certificate-1797828843430",
+      "title": "Prompt Engineering for ChatGPT",
+      "issuer": "Coursera",
+      "issuedAt": "",
+      "image": "/images/certificates/96455b4c-bf0b-4865-94e0-3b961b3740d3.jpg"
     }
   ],
   "codingProfiles": [
