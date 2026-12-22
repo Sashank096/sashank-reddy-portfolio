@@ -10,7 +10,8 @@
         "alt": "Infosys Springboard Virtual Internship 7.0"
       }
     ],
-    "theme": "linear-gradient(145deg, #09272f, #147b8a 55%, #55c8dc)"
+    "theme": "linear-gradient(145deg, #09272f, #147b8a 55%, #55c8dc)",
+    "description": "Completed the Infosys Springboard Virtual Internship 7.0 (August – October 2026), building MedTrack-DV—a project focused on medical tracking and data visualization. Collaborated through structured milestones, applying software development and analytics skills to solve a real-world healthcare problem."
   },
   {
     "id": "album-2",
@@ -23,7 +24,8 @@
         "alt": "Veda MedhaMahadan Hackathon — Campus Feedback Analyzer team"
       }
     ],
-    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
+    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)",
+    "description": "Participated in the Veda MedhaMahadan Hackathon (September 2026), teaming up to build the Campus Feedback Analyzer—a project designed to collect, analyze, and turn student feedback into actionable insights. Collaborated under hackathon time constraints to ideate, build, and present a working prototype."
   },
   {
     "id": "album-1797846460554",
