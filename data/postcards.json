@@ -40,5 +40,19 @@
       }
     ],
     "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
+  },
+  {
+    "id": "album-1798532107851",
+    "month": "DECEMBER 2026",
+    "title": "CampusCrew Ambassador Program",
+    "description": "Officially appointed as a CampusCrew Ambassador at Aditya University in December 2026. Selected to represent CampusCrew within the university community, promote student opportunities, and help students connect with ambassador initiatives and campaigns. Received an official Ambassador Certificate and ID (102489) in recognition of the appointment.",
+    "photos": 1,
+    "images": [
+      {
+        "src": "/images/postcards/9e1c40de-268f-499a-831d-00f41c4906a9.jpg",
+        "alt": ""
+      }
+    ],
+    "theme": "linear-gradient(145deg, #39211f, #a15a4a 55%, #e0ad72)"
   }
 ]
